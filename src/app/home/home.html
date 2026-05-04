@@ -1,0 +1,27 @@
+<h1>{{nombre}}</h1>
+<h2>{{edad}}</h2>
+
+@for (p of personajes; track p.id){
+    <img [src]="p.image" alt="">
+}
+
+<p>mi numero favorito es: {{numero}}</p>
+<img src="img/monoamarillo.gif" alt="">
+<img [src]="imagen" alt="">
+
+
+
+@for (i of vehiculos; track i.id_vehiculo){
+    <li>{{i.patente}}</li>
+
+    @if (i.patente.length == 0){
+        <h2>Patente: sin registro</h2>
+    }
+    @if (i.imagen.length == 0){
+        <img src="img/nodisponible.jpg" alt="">
+    }
+
+    @else {
+        <h2>Patente: {{i.patente}}</h2>
+    }
+}
